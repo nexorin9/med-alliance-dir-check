@@ -1,0 +1,26 @@
+{
+  "dataset": "tests/stress/synth_local.jsonl + synth_region.jsonl",
+  "dataset_sha256": "1f2f342424a9e1cbcd259b3bf940d14640bc051f4e5263400f23b6c7bedbaac1",
+  "seed": 20261122,
+  "input_count": 2000,
+  "manual_baseline_seconds": 24000,
+  "product_seconds": 0.0189,
+  "recall": 1.0,
+  "false_positives": 0,
+  "manual_baseline_hours": 6.67,
+  "manual_seconds_per_row": 12,
+  "manual_basis": "人工估算法：每行打开两份 Excel 并定位行号约 3 秒，逐位核对 12 位机构码约 6 秒，抄录差异与条款依据约 3 秒，合计 12 秒/行。此为估算口径，不是人工实测耗时。",
+  "manual_is_measured": false,
+  "product_is_measured": true,
+  "product_avg_ms_per_entry": 0.0094,
+  "precision": 1.0,
+  "tp": 465,
+  "fn": 0,
+  "tn": 1535,
+  "thresholds": {
+    "product_seconds_max": 90.0,
+    "recall_min": 0.85,
+    "false_positives_max": 0
+  },
+  "pass": true
+}

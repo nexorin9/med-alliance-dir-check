@@ -1,0 +1,166 @@
+/* 设计令牌 · Web 侧同名表
+ *
+ * 真源是 design-system/tokens.json，本文件是它的 CSS 投影：
+ * 令牌名一一对应（JSON 的 `分组.名称` → CSS 的 `--分组-名称`），
+ * 值在颜色 / 间距 / 圆角 / 阴影 / 动效上完全相同。
+ * 两处差异是刻意的：字号在 CSS 侧用 rem（尊重浏览器字号偏好），
+ * 其余保持 JSON 的原值。改动一律回 tokens.json。
+ */
+
+:root {
+  /* === 中性层 === */
+  --color-bg-page: #F7F8F8;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-sunken: #EFF2F3;
+  --color-bg-hover: #F1F4F5;
+  --color-bg-selected: #E7F0F2;
+  --color-bg-disabled: #F5F6F6;
+
+  --color-border: #E3E7EA;
+  --color-border-strong: #CBD3D9;
+  --color-border-input: #D3DAE0;
+
+  --color-text-primary: #1A1F24;
+  --color-text-secondary: #5B6670;
+  --color-text-placeholder: #98A2AC;
+  --color-text-disabled: #B4BCC4;
+  --color-text-inverse: #FFFFFF;
+
+  /* === 主色（唯一） === */
+  --color-primary: #114E5B;
+  --color-primary-hover: #0E424D;
+  --color-primary-active: #0A333B;
+  --color-primary-subtle: #E7F0F2;
+  --color-on-primary: #FFFFFF;
+  --color-ring: #114E5B;
+  --color-ring-on-primary: #FFFFFF;
+
+  /* === 语义四色（状态专用，不作装饰） === */
+  --color-success: #067647;
+  --color-success-subtle: #ECFDF3;
+  --color-success-border: #ABEFC6;
+  --color-on-success: #FFFFFF;
+
+  --color-warning: #B54708;
+  --color-warning-subtle: #FFFAEB;
+  --color-warning-border: #FEDF89;
+  --color-on-warning: #FFFFFF;
+
+  --color-danger: #B42318;
+  --color-danger-subtle: #FEF3F2;
+  --color-danger-border: #FECDCA;
+  --color-on-danger: #FFFFFF;
+
+  --color-info: #175CD3;
+  --color-info-subtle: #EFF8FF;
+  --color-info-border: #B2DDFF;
+  --color-on-info: #FFFFFF;
+
+  /* === 判定层徽标（色 + 文字双编码，不靠颜色单独表意） === */
+  --color-layer-structure-bg: #FEF3F2;
+  --color-layer-structure-fg: #B42318;
+  --color-layer-structure-border: #FECDCA;
+  --color-layer-dictionary-bg: #FFFAEB;
+  --color-layer-dictionary-fg: #B54708;
+  --color-layer-dictionary-border: #FEDF89;
+  --color-layer-business-bg: #EFF8FF;
+  --color-layer-business-fg: #175CD3;
+  --color-layer-business-border: #B2DDFF;
+  --color-layer-version-bg: #F1F3F5;
+  --color-layer-version-fg: #5B6670;
+  --color-layer-version-border: #D7DDE2;
+
+  /* === 差异项状态 === */
+  --color-state-pending: #B54708;
+  --color-state-submitted: #175CD3;
+  --color-state-receipted: #114E5B;
+  --color-state-closed: #067647;
+  --color-state-rejected: #B42318;
+  --color-state-ignored: #5B6670;
+  --color-state-pending-muted: #98A2AC;
+
+  --color-shadow-ink: rgba(16, 24, 40, 0.16);
+
+  /* === 字体 === */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+               system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Qt 端字体族：已剔除 CSS 通用族，theme.qss 用这一份 */
+  --font-qt-sans: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC",
+                  "Microsoft YaHei", "Noto Sans CJK SC";
+
+  --font-text-2xs: 0.6875rem;   /* 11px 辅助标记 */
+  --font-text-xs: 0.75rem;      /* 12px 表头 */
+  --font-text-sm: 0.8125rem;    /* 13px 表格正文 */
+  --font-text-base: 0.875rem;   /* 14px 正文 */
+  --font-text-lg: 1rem;         /* 16px 区块标题 */
+  --font-text-xl: 1.25rem;      /* 20px 小节标题 */
+  --font-text-2xl: 1.625rem;    /* 26px 页面主标题 */
+  --font-text-3xl: 2rem;        /* 32px 概览数字 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --font-line-title: 1.25;
+  --font-line-body: 1.5;
+  --font-line-table: 1.35;
+  --font-line-number: 1.1;
+
+  /* 数值列等宽对齐：编码、序号、金额、比率都要挂上 */
+  --font-numeric: tabular-nums;
+
+  /* === 间距（8px 栅格） === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* === 圆角 === */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* === 阴影三级 === */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-overlay: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-modal: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+  /* === 动效四档 === */
+  --motion-dur-1: 120ms;
+  --motion-dur-2: 180ms;
+  --motion-dur-3: 240ms;
+  --motion-dur-4: 320ms;
+  --motion-ease-enter: cubic-bezier(.2, .8, .2, 1);
+  --motion-ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --motion-ease-move: ease-in-out;
+  --motion-distance: 24px;
+  --motion-press-shift: 1px;
+
+  /* === 布局 === */
+  --layout-sidebar: 240px;
+  --layout-content-max: 1280px;
+  --layout-table-row: 36px;
+  --layout-table-row-compact: 32px;
+  --layout-table-row-clickable: 44px;
+  --layout-table-header: 40px;
+  --layout-control-height: 32px;
+  --layout-control-height-lg: 36px;
+  --layout-focus-ring-width: 2px;
+}
+
+/* 动效降级：把时长归零，只保留透明度变化（WCAG 2.3.3） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-dur-1: 0ms;
+    --motion-dur-2: 0ms;
+    --motion-dur-3: 0ms;
+    --motion-dur-4: 0ms;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "total": 60,
+  "tp": 24,
+  "fp": 0,
+  "tn": 35,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "rejection_rate": 0.1,
+  "rejection_count": 6
+}

@@ -1,0 +1,29 @@
+# 运行时与密钥类文件一律不入库
+.env
+.env.*
+*.secret
+venv/
+.venv/
+node_modules/
+target/
+dist/
+build/
+coverage/
+.next/
+data/
+logs/
+out/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.temp
+.DS_Store
+*.egg-info/
+.benchmarks/
+score.json
+# 说明：qrcode.jpg 是 README 关注区块引用的随仓库发布件，不得排除

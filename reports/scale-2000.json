@@ -1,0 +1,12 @@
+{
+  "input_count": 2000,
+  "total_seconds": 1.456,
+  "avg_ms_per_entry": 0.728,
+  "verdict_count": 2000,
+  "by_layer": {
+    "业务层": 348,
+    "歧义": 1466,
+    "结构层": 186
+  },
+  "rejected": 2000
+}
